@@ -520,8 +520,8 @@ export default function PatientLogSystem(): React.ReactElement {
   const incomingCalls = patientRows.filter(row => row.call_in).length;
   const outgoingCalls = patientRows.filter(row => row.call_out).length;
 
-  const workOfficeOptions = ['Bernard', 'Call Center', 'California', 'Delano', 'Fresno', 'Ming', 'Ortho', 'Tulare', 'Visalia'];
-  const patientOfficeOptions = ['Bernard', 'California', 'Delano', 'Fresno', 'Ming', 'Ortho', 'Tulare', 'Visalia'];
+  const workOfficeOptions = ['Bernard', 'Call Center', 'California', 'Delano', 'Fresno', 'Hanford', 'Ming', 'Ortho', 'Tulare', 'Visalia'];
+  const patientOfficeOptions = ['Bernard', 'California', 'Delano', 'Fresno', 'Hanford', 'Ming', 'Ortho', 'Tulare', 'Visalia'];
 
   const getVisitTypeOptions = useCallback((office: string): string[] => {
     if (office === 'Ortho') {
@@ -535,7 +535,7 @@ export default function PatientLogSystem(): React.ReactElement {
 
   const remarkOptions = ['Disc', 'Elsewhere', 'LMA', 'LMW', 'NA', 'Not Interested', 'Will Call Back', 'Wrong'];
   const unscheduledOptions = ['Cancel', 'Reschedule', 'Cancel/Transfer'];
-  const sourceOptions = ['Google', 'Social Media', 'Physician', 'Friend/Family', 'Insurance', 'Passed By'];
+  const sourceOptions = ['Google Search', 'Google Advertising', 'Existing Patients', 'Social Media', 'Physician', 'Friend/Family', 'Insurance', 'Passed By'];
 
   const otherDutyOptions = [
     'Accounts with Balances', 'Booking ASL Interpreters', 'Break', 'Confirming', 
@@ -1295,10 +1295,22 @@ export default function PatientLogSystem(): React.ReactElement {
         for (const [dutyDate, patients] of byUnscheduled) {
           const showDocId = formData.dutyDate.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 1500);
           const docRef = doc(db, 'patientlog-details', showDocId);
-          const sanitizedPatients = patients.map((p) => sanitizeFirebaseDataClient(p));
+          const sanitizedPatients = patients.map((p) =>
+            sanitizeFirebaseDataClient(p)
+          );
+
+          const docSnap = await getDoc(docRef);
+
+          const existingUnscheduled = docSnap.exists()
+            ? docSnap.data().unscheduled || []
+            : [];
+
           await setDoc(docRef, {
             ...sanitizeFirebaseDataClient({ date: formData.dutyDate }),
-            unscheduled: arrayUnion(...sanitizedPatients),
+            unscheduled: [
+              ...existingUnscheduled,
+              ...sanitizedPatients
+            ],
           }, { merge: true });
         }
         if (byUnscheduled.size === 0) {
@@ -1323,10 +1335,22 @@ export default function PatientLogSystem(): React.ReactElement {
         for (const [dutyDate, patients] of bySource) {
           const showDocId = formData.dutyDate.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 1500);
           const docRef = doc(db, 'patientlog-details', showDocId);
-          const sanitizedPatients = patients.map((p) => sanitizeFirebaseDataClient(p));
+          const sanitizedPatients = patients.map((p) =>
+            sanitizeFirebaseDataClient(p)
+          );
+
+          const docSnap = await getDoc(docRef);
+
+          const existingSources = docSnap.exists()
+            ? docSnap.data().source || []
+            : [];
+
           await setDoc(docRef, {
             ...sanitizeFirebaseDataClient({ date: formData.dutyDate }),
-            source: arrayUnion(...sanitizedPatients),
+            source: [
+              ...existingSources,
+              ...sanitizedPatients
+            ],
           }, { merge: true });
         }
         if (bySource.size === 0) {

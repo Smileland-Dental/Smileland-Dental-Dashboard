@@ -132,23 +132,23 @@ const tableEmptyCellStyle: React.CSSProperties = { ...tableCellStyle, padding: 1
 
 const monthlyPdfStyles = StyleSheet.create({
   page: {
-    padding: 20,
-    fontSize: 8,
+    padding: 10,
+    fontSize: 4,
     color: '#111827',
   },
   title: {
-    fontSize: 14,
-    fontWeight: 700,
-    marginBottom: 6,
+    fontSize: 7,
+    fontWeight: 350,
+    marginBottom: 3,
   },
   meta: {
-    marginBottom: 10,
+    marginBottom: 5,
   },
   sectionTitle: {
-    fontSize: 10,
-    fontWeight: 700,
-    marginTop: 8,
-    marginBottom: 4,
+    fontSize: 5,
+    fontWeight: 350,
+    marginTop: 4,
+    marginBottom: 2,
   },
   table: {
     width: '100%',
@@ -156,7 +156,7 @@ const monthlyPdfStyles = StyleSheet.create({
     borderLeftWidth: 1,
     borderColor: '#d1d5db',
     borderStyle: 'solid',
-    marginBottom: 8,
+    marginBottom: 4,
   },
   row: {
     flexDirection: 'row',
@@ -169,7 +169,7 @@ const monthlyPdfStyles = StyleSheet.create({
     backgroundColor: '#f9fafb',
   },
   positionGroupSeparatorCell: {
-    borderTopWidth: 2,
+    borderTopWidth: 1,
     borderTopColor: '#9ca3af',
   },
   cell: {
@@ -178,16 +178,16 @@ const monthlyPdfStyles = StyleSheet.create({
     borderRightColor: '#d1d5db',
     borderBottomColor: '#d1d5db',
     borderStyle: 'solid',
-    paddingVertical: 3,
-    paddingHorizontal: 2,
+    paddingVertical: 1.5,
+    paddingHorizontal: 1,
     minWidth: 0,
     flexShrink: 1,
   },
   cellText: {
-    fontSize: 8,
+    fontSize: 4,
   },
   cellTextCompact: {
-    fontSize: 7,
+    fontSize: 3.5,
   },
 });
 
@@ -1017,7 +1017,7 @@ function createMonthlyReportPdfDocument({
             formatAmount(aggregate.justPaper),
             formatAmount(aggregate.prophyTotal),
           ]],
-          [9, 13, 13, 13, 13, 13, 13, 13],
+          [4.5, 6.5, 6.5, 6.5, 6.5, 6.5, 6.5, 6.5],
           [[
             'Daily Average',
             formatDollarDailyAverage(aggregate.grandTotal, dailyDivisor),
@@ -1041,7 +1041,7 @@ function createMonthlyReportPdfDocument({
             formatDollarAmount(aggregate.pineapple + aggregate.rose + aggregate.coffeeSales),
             formatDollarAmount(aggregate.mailedProduction),
           ]],
-          [14, 17, 17, 17, 17, 18],
+          [7, 8.5, 8.5, 8.5, 8.5, 9],
           [[
             'Daily Average',
             formatDollarDailyAverage(aggregate.pineapple, dailyDivisor),
@@ -1063,7 +1063,7 @@ function createMonthlyReportPdfDocument({
             formatAmount(aggregate.visitsReferral),
             formatAmount(aggregate.visitsPostcard),
           ]],
-          [14, 14, 14, 12, 12, 16, 16],
+          [7, 7, 7, 6, 6, 8, 8],
           undefined,
           'Visits'
         )}
@@ -1071,7 +1071,7 @@ function createMonthlyReportPdfDocument({
         {renderPdfTable(
           ['Position', 'Name', 'Days in Office', 'Preventative', 'Restorative', 'CRA Production', 'Production', 'Average', '%'],
           coffeeSalesRows,
-          [10, 10, 9, 11, 11, 11, 11, 11, 15],
+          [5, 5, 4.5, 5.5, 5.5, 5.5, 5.5, 5.5, 7.5],
           [[
             'Total',
             String(countRowsByPosition(aggregate.coffeeRows, 'doctor')),
@@ -1098,7 +1098,7 @@ function createMonthlyReportPdfDocument({
         {renderPdfTable(
           ['Position', 'Name', 'Days in Office', 'CRA (New)', 'CRA (Return)', 'CRA Total', 'Average', '%', 'CRA (Not Billable)', 'Rendered CRA', 'CRA (Billable)'],
           coffeeStatusRows,
-          [10, 10, 10, 9, 9, 9, 9, 9, 8, 9, 9],
+          [5, 5, 5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5],
           [[
             'Total',
             String(countRowsByPosition(aggregate.coffeeRows, 'doctor')),
@@ -1128,7 +1128,7 @@ function createMonthlyReportPdfDocument({
         {renderPdfTable(
           ['Position', 'Name', 'Days in Office', 'OE (NP)', 'OE (RC)', 'OE Total', 'Average', '%', 'Actual OE (NP)', 'Actual OE (RC)'],
           coffeeOjRows,
-          [10, 10, 10, 10, 10, 10, 10, 8, 11, 11],
+          [5, 5, 5, 5, 5, 5, 5, 4, 5.5, 5.5],
           [[
             'Total',
             String(countRowsByPosition(aggregate.coffeeRows, 'doctor')),
@@ -1157,7 +1157,7 @@ function createMonthlyReportPdfDocument({
         {renderPdfTable(
           ['Position', 'Name', 'Days', 'Patient Seen', 'Insurance', 'Cash', 'Dentical', 'Treatment', 'Primary Teeth', 'Permanent Teeth', 'Total'],
           additionalRows,
-          [10, 10, 6, 8, 8, 8, 8, 8, 8, 10, 16],
+          [5, 5, 3, 4, 4, 4, 4, 4, 4, 5, 8],
           [[
             'Total',
             String(countRowsByPosition(aggregate.additionalRows, 'doctor')),
@@ -1188,7 +1188,7 @@ function createMonthlyReportPdfDocument({
         {renderPdfTable(
           ['Position', 'Name', 'Days', 'Sealant', 'Sealant (Billable)', 'Sealant Average', '%', 'Sealant (Redo)', 'Prophy', 'Prophy Average', '%'],
           sugarRows,
-          [11, 11, 8, 9, 9, 9, 8, 9, 9, 9, 8],
+          [5.5, 5.5, 4, 4.5, 4.5, 4.5, 4, 4.5, 4.5, 4.5, 4],
           [
             ...sugarPositionSubtotalRows,
             [
@@ -1226,7 +1226,7 @@ function createMonthlyReportPdfDocument({
         {renderPdfTable(
           ['Name', 'Sealant Diagnose'],
           diagnoseRows,
-          [40, 30],
+          [20, 15],
           undefined,
           'Sealant Diagnose'
         )}
@@ -1234,7 +1234,7 @@ function createMonthlyReportPdfDocument({
         {renderPdfTable(
           ['Reasoning', 'OE', 'Pro', 'CRA'],
           reasonRows,
-          [40, 20, 20, 20],
+          [20, 10, 10, 10],
           undefined,
           'Short Procedures'
         )}

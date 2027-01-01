@@ -196,28 +196,35 @@ export default function Page() {
 
   const counts = new Map<
     string,
-    { unscheduled: string; visit_type: string; count: number }
+    { reason: string; unscheduled: string; visit_type: string; count: number }
   >();
 
   for (const doc of showDocs) {
-    if (doc.yearMonth !== month) continue;
+  if (doc.yearMonth !== month) continue;
 
-    for (const item of doc.unscheduled) {
-      if (item.office !== office || !item.reason) continue;
+  for (const item of doc.unscheduled) {
+    if (item.office !== office || !item.reason) continue;
 
-      const existing = counts.get(item.reason);
+    const key = JSON.stringify([
+      item.reason,
+      item.unscheduled,
+      item.type_of_visit
+    ]);
 
-      if (existing) {
-        existing.count += 1;
-      } else {
-        counts.set(item.reason, {
-          unscheduled: item.unscheduled,
-          visit_type: item.type_of_visit,
-          count: 1,
-        });
-      }
+    const existing = counts.get(key);
+
+    if (existing) {
+      existing.count += 1;
+    } else {
+      counts.set(key, {
+        reason: item.reason,
+        unscheduled: item.unscheduled,
+        visit_type: item.type_of_visit,
+        count: 1,
+      });
     }
   }
+}
 
   const total = Array.from(counts.values()).reduce(
     (sum, item) => sum + item.count,
@@ -246,7 +253,7 @@ export default function Page() {
   .map(([reason, data]) => ({
     unscheduled: data.unscheduled,
     visit_type: data.visit_type,
-    reason,
+    reason: data.reason,
     count: data.count,
     percentage: total > 0 ? (data.count / total) * 100 : 0,
   }));
