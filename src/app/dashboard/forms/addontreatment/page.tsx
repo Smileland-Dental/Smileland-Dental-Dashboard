@@ -113,7 +113,7 @@ export default function AddOnTreatment() {
   const [selectedOffice, setSelectedOffice] = useState('');
   
   // 오피스 옵션
-  const officeOptions = ['Bernard', 'California', 'Delano', 'Fresno', 'Ming', 'Ortho', 'Tulare', 'Visalia'];
+  const officeOptions = ['Bernard', 'California', 'Delano', 'Fresno', 'Hanford', 'Ming', 'Ortho', 'Tulare', 'Visalia'];
 
   // 환자 데이터 상태 - 동적으로 관리
   const [patientData, setPatientData] = useState<Record<string, string>>({});
@@ -525,7 +525,7 @@ export default function AddOnTreatment() {
       }
 
       // 오피스 선택 검증
-      if (!['Bernard', 'California', 'Delano', 'Fresno', 'Ming', 'Ortho', 'Tulare', 'Visalia'].includes(selectedOffice)) {
+      if (!['Bernard', 'California', 'Delano', 'Fresno', 'Hanford', 'Ming', 'Ortho', 'Tulare', 'Visalia'].includes(selectedOffice)) {
         throw new Error('Invalid office selection');
       }
 
@@ -798,7 +798,7 @@ export default function AddOnTreatment() {
 
         const userData = userDoc.data();
 
-        if (userData?.role !== 'Manager' && userData?.role !== 'Employee') {
+        if (userData?.role !== 'HR' && userData?.role !== 'Manager' && userData?.role !== 'Employee') {
           alert('You do not have access to this page.');
           setIsAuthorized(false);
           // 다른 페이지로 리다이렉트하거나 홈으로 이동
